@@ -1,0 +1,25 @@
+To change the subnet of Docker0
+===============================
+#cd /etc/docker
+#vi daemon.json
+
+{ 
+"default-address-pools": 
+[ 
+{"base":"10.10.0.0/16","size":24} 
+]
+}
+
+#systemctl daemon-reload
+#systemctl restart docker.
+
+To create Custom bridges.
+=========================
+
+docker network create --driver=bridge --subnet=192.158.10.0/24 india0
+docker run -d --network india0 --name=test busybox
+docker network connect india1 test 
+docker network disconnect india1 test 
+
+
+iptables -t nat -L

@@ -1,0 +1,45 @@
+ 484  docker volume create nikita
+  485  docker volume ls
+  486  cd /var/lib/docker
+  487  ls
+  488  cd volumes
+  489  ls
+  490  docker run -it --name=arpit -v nikita:/oracle ubuntu
+  491  clear
+  492  pwd
+  493  ls
+  494  cd nikita/
+  495  ls
+  496  cd _data/
+  497  ls
+  498  touch koli rohit
+  499  ls
+  500  docker exec -it arpit sh
+  501  cd
+  502  docker ps
+  503  docker rm -f arpit
+  504  docker volume ls
+  505  cd /var/lib/docker/volumes/nikita/_data/
+  506  ls
+  507  docker run -it --name=anubhav -v shwetha:/oracle ubuntu
+  508  docker volume ls
+  509  cd ../..
+  510  ls
+  511  mkdir test
+  512  rm test/
+  513  rm -r test/
+  514  cle
+  515  clear
+  516  cd
+  517  clear
+  518  pwd
+  519  mkdir test
+  520  cd test/
+  521  ls
+  522  docker run -it --name=vishal -v /root/test:/hcl ubuntu
+  523  docker ps
+  524  docker run -itd --name=akshat ubuntu
+  525  pwd
+  526  docker cp /root/test akshat:/tmp
+  527  docker exec -it akshat sh
+  528  history

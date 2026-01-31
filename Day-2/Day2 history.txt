@@ -1,0 +1,198 @@
+[root@Master ~]# history
+    1  ip a
+    2  vi /etc/hosts
+    3  yum update -y
+    4  systemctl disable firewalld
+    5  systemctl stop  firewalld
+    6  iptables -L
+    7  iptables -F
+    8  systemctl status  firewalld
+    9  clear
+   10  getenforce
+   11  vi /etc/selinux/config
+   12  route
+   13  yum install net-tools bind-utils wget -y
+   14  route
+   15  yum remove docker docker-common docker-selinux docker-engine
+   16  yum install -y yum-utils device-mapper-persistent-data lvm2
+   17  yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+   18  yum list docker-ce --showduplicates | sort -r
+   19  yum install -y docker-ce-20.10.19-3.el7
+   20  systemctl enable docker
+   21  systemctl start docker
+   22  systemctl status docker
+   23  clear
+   24  docker ps
+   25  poweroff
+   26  systemctl status docker
+   27  clear
+   28  docker --version
+   29  docker version
+   30  runc
+   31  docker version
+   32  docker --help
+   33  clear
+   34  docker images
+   35  docker pull ubuntu
+   36  docker images
+   37  cd /var/lib/docker/
+   38  ls
+   39  cd image/
+   40  ls
+   41  cd overlay2/imagedb/content/sha256/
+   42  ls -l
+   43  cat a8780b506fa4eeb1d0779a3c92c8d5d3e6a656c758135f62826768da458b5235
+   44  clear
+   45  pwd
+   46  clear
+   47  cd
+   48  docker images
+   49  docker pull ubuntu:14.04
+   50  docker images
+   51  clear
+   52  docker search centos
+   53  clear
+   54  docker images
+   55  docker search centos
+   56  clear
+   57  docker info
+   58  clear
+   59  docker search --help
+   60  docker search centos
+   61  docker search --no-trunc centos
+   62  docker search --filter=tag centos
+   63  docker search -f name=tag centos
+   64  docker search -f --help
+   65  docker search --filter --help
+   66  clear
+   67  docker images
+   68  docker run -dit --name=bheema ubuntu
+   69  docker run -dit --name=bheema1 ubuntu
+   70  docker run -dit --name=bheema2 ubuntu
+   71  docker run -it --name=anand ubuntu
+   72  docker ps
+   73  docker ps -a
+   74  docker container ps
+   75  docker container ps -a
+   76  docker container ls
+   77  docker container ls -a
+   78  clear
+   79  docker os
+   80  docker ps
+   81  docker stop 6b041acb9e22
+   82  docker ps
+   83  docker start bheema2
+   84  docker ps
+   85  docker run -dit --name=bheema4 ubuntu:14.04
+   86  docker ps
+   87  docker inspect ubuntu
+   88  docker ps
+   89  docker run -dit --name=arpan
+   90  docker run -dit --name=arpan ubuntu mkdir
+   91  docker ps
+   92  docker ps -a
+   93  docker run -dit --name=arpan1 ubuntu mkdir ddd
+   94  docker ps -a
+   95  docker start arpan1
+   96  docker ps -a
+   97  docker run -dit --name=arpan2 ubuntu sh
+   98  docker ps
+   99  docker inspect ubuntu
+  100  docker ps
+  101  docker run -dit --name=hema nginx
+  102  docker images
+  103  docker ps
+  104  docker inspect nginx
+  105  docker ps
+  106  docker run -dit --name=hema1 nginx sh
+  107  docker ps
+  108  clear
+  109  docker ps
+  110  docker attach bheema
+  111  docker ps -a
+  112  docker start bheema
+  113  docker attach bheema
+  114  docker ps -a
+  115  docker attach hema
+  116  docker exec -it hema sh
+  117  docker ps
+  118  docker exec -it bheema bash
+  119  docker ps
+  120  docker exec -t bheema bash
+  121  docker exec -i bheema bash
+  122  docker ps
+  123  docker images
+  124  docker run -it nginx
+  125  docker ps
+  126  docker inspect nginx
+  127  clear
+  128  docker ps
+  129  docker exec -it bheema sh
+  130  docker ps
+  131  docker inspect nginx
+  132  docker ps
+  133  docker exec -it hema sh
+  134  docker inspect hema | grep -i ipaddress
+  135  ip a
+  136  docker inspect hema | grep -i ipaddress
+  137  ping 172.17.0.7
+  138  route
+  139* docker p
+  140  curl http://172.17.0.7:80
+  141  ip a
+  142  docker ps
+  143  docker rm hema
+  144  docker rm -f hema
+  145  docker run -itd --name=hema -p 3333:80 nginx
+  146  docker ps
+  147  curl http://0.0.0.0:3333
+  148  curl http://localhost:3333
+  149  curl http://192.168.47.128:3333
+  150  ip a
+  151  docker ps
+  152  docker run -itd --name=snajay -p 3333:80 nginx
+  153  docker ps -a
+  154  clear
+  155  docker ps
+  156  netstat -plnt
+  157  ip a
+  158  clear
+  159  docker inspect hema | grep -i ipaddress
+  160  docker ps
+  161  docker rename amazing_perlman mamata
+  162  docker ps
+  163  clear
+  164  docker run -it --name=anand1 --rm ubuntu sh
+  165  docker ps -a
+  166  docker kill bheema
+  167  docker ps -a
+  168  docker pause bheema4
+  169  docker ps
+  170  docker exec -it bheema4 sh
+  171  docker unpause bheema4
+  172  docker exec -it bheema4 sh
+  173  docker ps -a
+  174  docker rm bheema
+  175  docker ps -a
+  176  docker rm bheema1
+  177  docker rm -f bheema1
+  178  clear
+  179  docker ps
+  180  docker stop 6b2946d303aa fa2285c6b40d
+  181  docker ps
+  182  docker ps --help
+  183  docker ps -q
+  184  docker stop $(docker ps -q)
+  185  clear
+  186  docker ps
+  187  docker ps -a
+  188  docker ps -a -q
+  189  docker container prune
+  190  docker ps -a
+  191  clear
+  192  docker images
+  193  docker run -itd ubuntu
+  194  docker rmi a8780b506fa4
+  195  docker rmi 13b66b487594
+  196  docker images -q
+  197  history

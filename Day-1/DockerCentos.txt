@@ -1,0 +1,55 @@
+Pre-Requiste:
+===============
+
+Reapt folliwing steps on all nodes (master, worker nodes)
+
+
+add ip addresses of all nodes (master, worker-1 & worker-2) in all nodes (i.e update /etc/hosts file)
+ex:
+1.vi /etc/hosts
+ <master-ip> hostname
+ <worker1-ip> hostname
+ ,worker2-ip> hostname
+
+update the packages
+2.yum update -y
+
+disable firewall
+3.
+systemctl disable firewalld
+systemctl stop  firewalld
+
+Flush the IP table rules:
+iptables -L
+iptables -F
+
+disable selinux
+4.getenforce
+vi /etc/selinux/config
+	SELINUX=disabled (do the change on the 7th line)
+
+install network tools
+5.yum install net-tools bind-utils wget -y
+
+
+Docker-CE install:
+===================
+yum remove docker docker-common docker-selinux docker-engine
+yum install -y yum-utils device-mapper-persistent-data lvm2
+yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+yum list docker-ce --showduplicates | sort -r
+yum install -y docker-ce (latest version)
+	or
+yum install -y docker-ce-20.10.14-3.el7  (specific version)
+systemctl status docker
+systemctl enable docker
+systemctl start docker
+systemctl status docker
+poweroff
+
+====================
+
+do 2 full clones as worker1 & worker2
+
+=======================
+

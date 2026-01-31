@@ -1,0 +1,29 @@
+docker run -itd --name=box1 --net=bridge busybox
+  346  docker run -itd --name=box2 --net=host busybox
+  347  docker run -itd --name=box3 --net=none busybox
+  351  docker exec -it box1 ip a
+  356  docker exec -it box2 ip a
+  358  docker exec -it box3 ip a
+
+
+
+Port Binding:
+===============
+
+  365  docker run -itd --name=charles -p 4444:80 nginx
+  366  docker ps
+  367  ip a
+  368  docker ps
+  369  docker rm -f charles
+  370  docker ps
+  371  docker run -itd --name=charles -P nginx
+  372  docker ps
+  373  docker port charles
+  374  docker inspect nginx
+  375  docker run -itd --name=charles1 -P gitea/gitea
+  376  docker inspect gitea/gitea
+  377  docker ps
+  378  docker port charles1
+  379  docker run -itd --name=charles2 --net=host nginx
+  380  docker ps
+  381  ip a
